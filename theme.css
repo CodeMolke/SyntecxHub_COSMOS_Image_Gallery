@@ -1,0 +1,365 @@
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 30px;
+  background: #ffffff08;
+  padding: 9px 14px;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.theme-icon {
+  font-size: 19px;
+  line-height: 1;
+  color: #eed4a9;
+}
+.theme-changing::view-transition-old(root),
+.theme-changing::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-changing::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-reveal 700ms cubic-bezier(0.65, 0, 0.25, 1) both;
+}
+.theme-changing::view-transition-old(root) {
+  z-index: 0;
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-radius) at var(--theme-x) var(--theme-y));
+  }
+}
+.theme-fallback body,
+.theme-fallback header,
+.theme-fallback nav,
+.theme-fallback section,
+.theme-fallback button {
+  transition:
+    background-color 0.6s,
+    color 0.6s,
+    border-color 0.6s;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --line: #2a294326;
+  --gold: #795126;
+  --muted: #626879;
+}
+[data-theme="light"] body {
+  background: #e7eef5;
+  color: #242537;
+}
+[data-theme="light"] #universe {
+  opacity: 1;
+}
+[data-theme="light"] body:before,
+[data-theme="light"] body.webgl:before {
+  opacity: 0.12;
+}
+[data-theme="light"] body:before {
+  background:
+    radial-gradient(ellipse at 75% 20%, #b7c6eb80, transparent 65%),
+    url("/assets/cosmic-panorama.webp") center/cover;
+}
+[data-theme="light"] .hero-copy,
+[data-theme="light"] .journey-step {
+  isolation: isolate;
+}
+[data-theme="light"] .hero-copy:before,
+[data-theme="light"] .journey-step:before {
+  content: "";
+  position: absolute;
+  inset: 35px -30px 45px;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 26px;
+  background: linear-gradient(110deg, #edf3f9f5, #edf3f9df 60%, #edf3f900);
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(90deg, #000 75%, transparent);
+}
+[data-theme="light"] .hero-copy {
+  max-width: 780px;
+}
+[data-theme="light"] .journey-step {
+  position: relative;
+}
+[data-theme="light"] .journey-step:before {
+  inset: 20% -28px;
+}
+[data-theme="light"] .hero-collection {
+  background: #edf3f9e8;
+  padding: 12px 18px;
+  border: 1px solid #7184a12b;
+  border-radius: 50px;
+}
+[data-theme="light"] .grain {
+  opacity: 0.018;
+}
+[data-theme="light"] header {
+  border-color: #28273925;
+}
+[data-theme="light"] header.scrolled {
+  background: #faf8f0ed;
+  border-color: #29283a20;
+}
+[data-theme="light"] nav {
+  background: #fffaf2d9;
+  border-color: #29283a18;
+}
+[data-theme="light"] nav a {
+  color: #666577;
+}
+[data-theme="light"] nav a.active,
+[data-theme="light"] nav a:hover {
+  color: #211e32;
+}
+[data-theme="light"] .live {
+  color: #3e6249;
+}
+[data-theme="light"] .logo small,
+[data-theme="light"] .coordinates,
+[data-theme="light"] .muted,
+[data-theme="light"] .kicker,
+[data-theme="light"] .eyebrow,
+[data-theme="light"] .hero-bottom,
+[data-theme="light"] .journey-step small {
+  color: #686052;
+}
+[data-theme="light"] .hero-copy > p:not(.kicker),
+[data-theme="light"] .journey-step p,
+[data-theme="light"] .split-heading > p,
+[data-theme="light"] .about-copy,
+[data-theme="light"] .hero-collection p span {
+  color: #565d70;
+}
+[data-theme="light"] .hero-collection strong {
+  color: #343347;
+}
+[data-theme="light"] .collection-thumbs img {
+  border-color: #f5f2ec;
+}
+[data-theme="light"] .hero h1 em {
+  background-image: linear-gradient(110deg, #84612c, #7a5579 55%, #4b5b8f);
+}
+[data-theme="light"] h2 em {
+  color: #777184;
+}
+[data-theme="light"] .planet-label,
+[data-theme="light"] .planet-label small {
+  color: #6b542f;
+}
+[data-theme="light"] .archive {
+  background: linear-gradient(
+    transparent,
+    #eaf0f7f5 8%,
+    #eaf0f7fa 95%,
+    transparent
+  );
+}
+[data-theme="light"] button {
+  background-color: #ffffff50;
+  border-color: #35334828;
+}
+[data-theme="light"] button:hover {
+  border-color: #927147;
+  color: #6a4827;
+}
+[data-theme="light"] button[aria-pressed="true"] {
+  color: #735125;
+  border-color: #9c7b4b;
+}
+[data-theme="light"] #theme-toggle {
+  color: #3b3544;
+  background: #ffffff80;
+}
+[data-theme="light"] .theme-icon {
+  color: #6d547e;
+}
+[data-theme="light"] .cta {
+  background: #282636;
+  color: #fff1dd;
+  border-color: #282636;
+  box-shadow: 0 8px 30px #28263620;
+}
+[data-theme="light"] .cta span {
+  color: #f2d7a9;
+}
+[data-theme="light"] #filters button {
+  background: transparent;
+}
+[data-theme="light"] #filters button.active {
+  background: #2f2d40;
+  color: #fff2dd;
+  border-color: #2f2d40;
+}
+[data-theme="light"] .search {
+  background: #ffffff80;
+  border-color: #35334825;
+  color: #626879;
+}
+[data-theme="light"] .search input {
+  color: #242537;
+}
+[data-theme="light"] .search input::placeholder {
+  color: #757383;
+}
+[data-theme="light"] .view-controls {
+  background: #28263608;
+  border-color: #28263620;
+}
+[data-theme="light"] .view-controls button {
+  background: transparent;
+}
+[data-theme="light"] .view-controls button[aria-pressed="true"] {
+  color: #3e3145;
+  background: #fffaf2;
+  box-shadow: 0 2px 8px #28263610;
+}
+[data-theme="light"] .card-meta {
+  color: #555568;
+}
+[data-theme="light"] .card-meta span:last-child {
+  color: #716f7c;
+}
+[data-theme="light"] .tile {
+  box-shadow: 0 10px 30px #33304110;
+  color: #fff;
+}
+[data-theme="light"] .caption small {
+  color: #efcf9c;
+}
+[data-theme="light"] .save {
+  background: #0a0b18ad;
+  color: #fff;
+  border-color: #ffffff40;
+}
+[data-theme="light"] .save[aria-pressed="true"] {
+  color: #ffd087;
+  border-color: #ffd087;
+}
+[data-theme="light"] .featured-art {
+  color: #fff;
+  box-shadow: 0 15px 45px #30294418;
+}
+[data-theme="light"] .featured-copy .eyebrow {
+  color: #efcf9c;
+}
+[data-theme="light"] .spotlight-open {
+  background: #f2dfbd;
+  color: #16111c;
+}
+[data-theme="light"] #spotlight-choices button {
+  background: #05050850;
+  border-color: #ffffff40;
+}
+[data-theme="light"] #spotlight-choices button[aria-pressed="true"] {
+  border-color: #efcf9c;
+}
+[data-theme="light"] .discovery-note {
+  background: linear-gradient(110deg, #efe5d3, #fffcf7);
+  border-color: #a38b602e;
+}
+[data-theme="light"] .discovery-symbol {
+  color: #94723d;
+}
+[data-theme="light"] .discovery-note p > span {
+  color: #666276;
+}
+[data-theme="light"] .discovery-note button span {
+  color: #795126;
+}
+[data-theme="light"] #planet-buttons,
+[data-theme="light"] .orbit-controls,
+[data-theme="light"] .planet-info {
+  background: #f5f2ecd9;
+}
+[data-theme="light"] .planet-info p,
+[data-theme="light"] .planet-info dt,
+[data-theme="light"] .sound-controls,
+[data-theme="light"] footer p,
+[data-theme="light"] #graphics-status {
+  color: #626879;
+}
+[data-theme="light"] body.webgl footer {
+  background: linear-gradient(transparent, #f5f2ec88);
+}
+[data-theme="light"] #about {
+  background: linear-gradient(transparent, #f5f2ecdc);
+}
+[data-theme="light"] footer {
+  background: #f5f2ec;
+}
+[data-theme="light"] dialog {
+  background: #f5f2ecfa;
+  color: #242537;
+}
+[data-theme="light"] dialog::backdrop {
+  background: #e5e0d8;
+}
+[data-theme="light"] .viewer-info p,
+[data-theme="light"] .viewer-info small,
+[data-theme="light"] #viewer-position {
+  color: #626879;
+}
+[data-theme="light"] .save-toast {
+  background: #fffcf5f5;
+  color: #6e4e2a;
+  border-color: #95744060;
+}
+[data-theme="light"] #intro {
+  color: #fff;
+}
+[data-theme="light"] #intro .eyebrow {
+  color: #efcf9c;
+}
+@media (max-width: 1100px) {
+  .header-actions {
+    gap: 10px;
+  }
+  .header-actions .live {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  [data-theme="light"] .hero-copy:before {
+    inset: 35px 0 45px;
+    border-radius: 18px;
+    background: linear-gradient(110deg, #edf3f9f5, #edf3f9d9);
+    mask-image: none;
+  }
+  [data-theme="light"] .journey-step:before {
+    inset: 20% -12px;
+  }
+  [data-theme="light"] .hero-collection {
+    max-width: 100%;
+    padding: 10px 12px;
+  }
+  [data-theme="light"] .hero-collection p {
+    min-width: 0;
+  }
+  #theme-toggle {
+    padding: 8px 10px;
+  }
+  .theme-label {
+    display: none;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-changing::view-transition-new(root) {
+    animation: none;
+  }
+}

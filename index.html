@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#050508" />
+    <script>
+      try {
+        document.documentElement.dataset.theme =
+          JSON.parse(localStorage.getItem("cosmos-theme")) === "light"
+            ? "light"
+            : "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <meta
+      name="description"
+      content="COSMOS is a responsive space image gallery featuring cosmic artwork, category filters, search and an interactive image viewer."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ctext y=%2752%27 font-size=%2755%27%3E✦%3C/text%3E%3C/svg%3E"
+    />
+    <title>COSMOS — Responsive Image Gallery</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/theme.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#gallery">Skip to gallery</a
+    ><canvas id="universe" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div
+      id="intro"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="Cosmic opening sequence"
+    >
+      <div class="intro-top">
+        <span>✦ COSMOS / FLIGHT INITIALIZATION</span
+        ><button id="skip-intro">Skip intro ↗</button>
+      </div>
+      <div class="intro-message">
+        <span id="intro-phase">01 / THE VOID</span>
+        <h2 id="intro-text">Every journey begins<br />in the unknown.</h2>
+      </div>
+      <div class="intro-track"><div id="intro-progress"></div></div>
+    </div>
+    <header>
+      <a class="logo" href="#home"
+        >✦ COSMOS<small>SPACE IMAGE GALLERY</small></a
+      >
+      <nav id="navigation" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a><a href="#explore">Explore</a
+        ><a href="#gallery">Gallery</a><a href="#solar">Solar system</a
+        ><a href="#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <span class="live">● SYSTEMS ONLINE</span>
+        <button
+          id="theme-toggle"
+          aria-label="Switch to light theme"
+          aria-pressed="false"
+          title="Switch to light theme"
+        >
+          <span class="theme-icon" aria-hidden="true">☀</span
+          ><span class="theme-label">Light</span>
+        </button>
+        <button id="menu" aria-expanded="false" aria-controls="navigation">
+          Menu ☰
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <section id="home" class="hero">
+        <div class="section-heading">
+          <span class="eyebrow"
+            >COSMOS — AN INTERACTIVE SPACE IMAGE GALLERY</span
+          ><span class="coordinates">RA 23h 18m / DEC +61° 32′</span>
+        </div>
+        <div class="hero-copy">
+          <p class="kicker">01 ── A JOURNEY WITHOUT LIMITS</p>
+          <h1>SPACE IMAGE<br /><em>GALLERY.</em></h1>
+          <p>
+            An interactive image gallery celebrating the beauty of space.<br />
+            Explore cosmic artwork, discover distant worlds, and save your
+            favorites.
+          </p>
+          <a class="cta magnetic" href="#gallery"
+            >Browse image gallery <span>↗</span></a
+          >
+        </div>
+        <div class="hero-collection">
+          <div class="collection-thumbs" aria-hidden="true">
+            <img
+              src="/assets/celestial-pillars.webp"
+              alt=""
+              width="44"
+              height="44"
+            />
+            <img
+              src="/assets/fiery-black-hole.webp"
+              alt=""
+              width="44"
+              height="44"
+            />
+            <img
+              src="/assets/spiral-galaxy-companion.webp"
+              alt=""
+              width="44"
+              height="44"
+            />
+          </div>
+          <p>
+            <strong>18 windows into the extraordinary.</strong
+            ><span>A curated collection of cosmic imagination.</span>
+          </p>
+        </div>
+        <div class="planet-label">
+          +
+          <div>06 / SATURN<small>THE RINGED WORLD ─────</small></div>
+        </div>
+        <div class="hero-bottom">
+          <span>SCROLL TO LEAVE EARTH ↓</span
+          ><span>EXPLORE THE INFINITE. DISCOVER THE UNKNOWN.</span
+          ><button id="graphics" aria-pressed="true">◉ Motion on</button>
+        </div>
+      </section>
+      <section id="explore" class="journey">
+        <div class="section-heading">
+          <span class="eyebrow">02 / THE EXPEDITION</span
+          ><span class="muted">ONE UNIVERSE. INFINITE PERSPECTIVES.</span>
+        </div>
+        <article class="journey-step" data-stage="0">
+          <span class="eyebrow">I / THE OUTER WORLDS</span>
+          <h2>Leave the<br />familiar behind.</h2>
+          <p>
+            Past the quiet orbits of distant worlds, a sea of rock and ice marks
+            the edge of our neighborhood.
+          </p>
+          <small>TRAJECTORY 001 ───── OUTBOUND</small>
+        </article>
+        <article class="journey-step right" data-stage="1">
+          <span class="eyebrow">II / STELLAR NURSERIES</span>
+          <h2>Where light<br />learns to live.</h2>
+          <p>
+            Drift through luminous clouds of gas and dust. In the darkness, new
+            stars are taking shape.
+          </p>
+          <small>TRAJECTORY 002 ───── NEBULA</small>
+        </article>
+        <article class="journey-step" data-stage="2">
+          <span class="eyebrow">III / THE GREAT BEYOND</span>
+          <h2>Billions of stars.<br />A single wonder.</h2>
+          <p>
+            A spiral of light suspended in the void. Every point of brilliance
+            holds a story beyond our reach.
+          </p>
+          <small>TRAJECTORY 003 ───── DEEP FIELD</small>
+        </article>
+        <article class="journey-step right" data-stage="3">
+          <span class="eyebrow">IV / THE EVENT HORIZON</span>
+          <h2>At the edge<br />of everything.</h2>
+          <p>
+            Light bends. Time stretches. An artistic encounter with the most
+            mysterious objects in the universe.
+          </p>
+          <small>TRAJECTORY 004 ───── SINGULARITY</small>
+        </article>
+      </section>
+      <section id="gallery" class="archive">
+        <div class="section-heading">
+          <span class="eyebrow">03 / THE COSMIC ARCHIVE</span
+          ><span class="muted">CURATED FOR THE CURIOUS</span>
+        </div>
+        <div class="split-heading">
+          <h2>The universe,<br /><em>in fragments.</em></h2>
+          <p>
+            A collection of imagined worlds and cosmic perspectives.<br />All
+            images are artistic illustrations, not astronomical photographs.
+          </p>
+        </div>
+        <section class="featured-art" aria-label="Artwork spotlight">
+          <img
+            src="/assets/cosmic-panorama.webp"
+            alt="Illustrated cosmic panorama with luminous clouds and distant worlds"
+            loading="lazy"
+            width="1600"
+            height="900"
+          />
+          <div class="featured-copy">
+            <span class="eyebrow" id="spotlight-category"
+              >ART SPOTLIGHT / GALAXIES</span
+            >
+            <h3 id="spotlight-title">Worlds beyond<br />your imagination.</h3>
+            <p id="spotlight-description">
+              A cosmic panorama brings together Earth, ringed worlds, moons and
+              distant galaxies.
+            </p>
+            <button class="spotlight-open" id="spotlight-open">
+              Explore artwork <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="spotlight-footer">
+            <span class="spotlight-label">SELECT A PERSPECTIVE</span>
+            <div
+              id="spotlight-choices"
+              role="group"
+              aria-label="Choose spotlight artwork"
+            ></div>
+            <span id="spotlight-position">01 / 04</span>
+          </div>
+        </section>
+        <div class="discovery-note">
+          <span class="discovery-symbol" aria-hidden="true">✦</span>
+          <p>
+            <strong>Your next discovery is one click away.</strong
+            ><span>Follow your curiosity. Let the archive surprise you.</span>
+          </p>
+          <button id="surprise">
+            Surprise me <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="toolbar">
+          <div id="filters" role="group" aria-label="Filter artwork"></div>
+          <label class="search"
+            >⌕
+            <input
+              id="search"
+              type="search"
+              placeholder="Search the archive"
+              aria-label="Search artwork"
+          /></label>
+        </div>
+        <div class="archive-meta">
+          <p id="count" aria-live="polite"></p>
+          <div class="archive-actions">
+            <div class="view-controls" role="group" aria-label="Gallery layout">
+              <button
+                id="view-grid"
+                aria-pressed="true"
+                aria-label="Grid layout"
+              >
+                Grid
+              </button>
+              <button
+                id="view-immersive"
+                aria-pressed="false"
+                aria-label="Immersive layout"
+              >
+                Immersive
+              </button>
+            </div>
+            <button id="favorites" aria-pressed="false">
+              ♡ Saved collection
+            </button>
+          </div>
+        </div>
+        <div id="grid"></div>
+        <div id="empty" hidden>
+          <h3>No signals found.</h3>
+          <p>Try another search or category.</p>
+          <button id="reset">Reset archive</button>
+        </div>
+      </section>
+      <section id="solar">
+        <div class="section-heading">
+          <span class="eyebrow">04 / OUR COSMIC NEIGHBORHOOD</span
+          ><span class="muted">INTERACTIVE ORBITAL ATLAS</span>
+        </div>
+        <div class="split-heading">
+          <h2>A world<br />of worlds.</h2>
+          <p>
+            Select a planet to focus your observation.<br />Sizes, distances and
+            orbital speeds are illustrative.
+          </p>
+        </div>
+        <div
+          id="solar-stage"
+          aria-label="Interactive solar system visualization"
+        >
+          <div id="planet-labels"></div>
+        </div>
+        <div
+          id="planet-buttons"
+          role="group"
+          aria-label="Select a celestial body"
+        ></div>
+        <div class="orbit-controls">
+          <button id="pause-orbits" aria-pressed="false">Ⅱ Pause orbits</button
+          ><label
+            >Orbit speed
+            <input
+              id="orbit-speed"
+              type="range"
+              min="0"
+              max="3"
+              step="0.1"
+              value="1"
+            /><output id="speed-output">1×</output></label
+          >
+        </div>
+        <div class="planet-info" aria-live="polite">
+          <span class="eyebrow" id="planet-number"></span>
+          <h3 id="planet-name"></h3>
+          <p id="planet-description"></p>
+          <dl>
+            <div>
+              <dt>DIAMETER</dt>
+              <dd id="planet-diameter"></dd>
+            </div>
+            <div>
+              <dt>ORBITAL PERIOD</dt>
+              <dd id="planet-period"></dd>
+            </div>
+            <div>
+              <dt>CLASSIFICATION</dt>
+              <dd id="planet-type"></dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section id="about">
+        <span class="eyebrow">05 / A NOTE FROM THE OBSERVATORY</span>
+        <div class="split-heading">
+          <h2>Built for the<br /><em>beautiful unknown.</em></h2>
+          <div class="about-copy">
+            <p>
+              COSMOS is a responsive space image gallery created for the
+              SyntecxHub internship. Browse cosmic artwork in a grid, explore
+              categories, search images, and open them in an interactive viewer.
+            </p>
+            <p>
+              Created by Shubham Molke for the SyntecxHub internship. This
+              experience combines original procedural SVG illustrations with six
+              contributed space artworks. Visual simulations are artistic
+              interpretations.
+            </p>
+            <button id="replay">Replay the journey ↗</button>
+            <p id="graphics-status" class="muted" role="status">
+              Initializing observation instruments…
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="earth" aria-hidden="true"></div>
+      <span class="eyebrow">THERE IS ALWAYS MORE TO DISCOVER</span>
+      <h2>THE UNIVERSE IS VAST.<br /><em>KEEP EXPLORING.</em></h2>
+      <a href="#home">Back to orbit ↑</a>
+      <div class="sound-controls">
+        <button id="sound" aria-pressed="false">? Enable ambience</button
+        ><label
+          >Volume
+          <input
+            id="volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.3"
+            aria-label="Ambience volume"
+        /></label>
+      </div>
+      <div class="footer-bottom">
+        <a class="logo" href="#home">✦ COSMOS</a>
+        <p>Designed &amp; Developed by Shubham Molke</p>
+        <span>SyntecxHub Internship — Task 01 | Project 03</span>
+      </div>
+    </footer>
+    <dialog id="viewer" aria-labelledby="name">
+      <div class="viewer-top">
+        <span>✦ COSMOS / OBSERVATION CHAMBER</span>
+        <div>
+          <button id="zoom-out" aria-label="Zoom out">−</button
+          ><output id="zoom-level">100%</output
+          ><button id="zoom-in" aria-label="Zoom in">+</button
+          ><button id="fullscreen" aria-label="Toggle fullscreen">⛶</button
+          ><button id="close" aria-label="Close viewer">✕</button>
+        </div>
+      </div>
+      <div id="image-stage">
+        <button id="prev" aria-label="Previous image">←</button>
+        <div id="image-pan"><img id="full" alt="" draggable="false" /></div>
+        <button id="next" aria-label="Next image">→</button>
+      </div>
+      <div class="viewer-info">
+        <div>
+          <span id="viewer-category" class="eyebrow"></span>
+          <h2 id="name"></h2>
+          <p id="desc"></p>
+          <small>ARTISTIC ILLUSTRATION / NOT TELESCOPE PHOTOGRAPHY</small>
+        </div>
+        <button id="viewer-save">♡ Save artwork</button
+        ><span id="viewer-position"></span>
+      </div>
+    </dialog>
+    <div id="cursor" aria-hidden="true"><span></span></div>
+    <noscript
+      ><p>
+        Please enable JavaScript for the interactive archive.
+        <a href="/assets/cosmic-panorama.webp"
+          >View the cosmic panorama artwork.</a
+        >
+      </p></noscript
+    >
+  </body>
+</html>
